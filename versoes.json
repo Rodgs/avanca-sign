@@ -1,6 +1,25 @@
 {
   "versoes": [
     {
+      "tag": "v1.3.1",
+      "versao": "1.3.1",
+      "data": "2026-11-28",
+      "novidades": "Aceita o certificado A1 instalado no computador, no Windows e no Mac. Documentos com assinatura anterior fora do padrão passam a ser assinados, e um arquivo com problema não interrompe mais o lote.",
+      "arquivos": {
+        "mac": {
+          "arquivo": "AvancaSign-Mac.zip",
+          "tamanho": 36366632,
+          "sha256": "1250c6638f4e99af17d8ab40695e5b3d30ddd14cbce8696138cf02ccbd50f77e"
+        },
+        "windows": {
+          "arquivo": "AvancaSign.exe",
+          "tamanho": 38620019,
+          "sha256": "dced55291ae8f38cdcda21d9315e7cbb890d4dcae779156eab918042157b8f4c"
+        }
+      },
+      "guia": null
+    },
+    {
       "tag": "v1.3",
       "versao": "1.3",
       "data": "2026-11-18",

@@ -1,0 +1,210 @@
+# montar.yml · Avança Sign · montagem no repositório público · 1.0-20261201-01
+# Este arquivo vive no repositório público Rodgs/avanca-sign, em .github/workflows/montar.yml. A cópia de origem fica no
+# repositório privado, em assinador/montagem-publica/montar.yml, junto com o LEIA-ME que explica a chave.
+# Em repositório público o GitHub Actions é gratuito e não gasta a cota da conta, que em novembro de 2026 acabou antes
+# do fim do mês (o minuto do Mac custa dez vezes o do Linux em repositório privado).
+# O código continua privado: a execução busca só a pasta assinador do Rodgs/sistema-avanca, com uma chave de leitura
+# (deploy key) guardada no segredo CHAVE_FONTE. Nenhum certificado real, PIN ou senha entra aqui. O registro da execução
+# é público e mostra nomes de arquivos e resultados das provas, nunca o conteúdo do código.
+# Roda só a pedido (Actions, Montar o Avança Sign, Run workflow). Os pacotes ficam em Artifacts por 5 dias.
+name: Montar o Avança Sign
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: assinador-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  provas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # só a pasta assinador do repositório privado, com a chave de leitura guardada nos segredos deste repositório
+          repository: Rodgs/sistema-avanca
+          ref: main
+          ssh-key: ${{ secrets.CHAVE_FONTE }}
+          sparse-checkout: assinador
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Token simulado e bibliotecas
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q softhsm2 opensc
+          pip install -q 'pyHanko[pkcs11,opentype,image-support]==0.38.0' pyhanko-certvalidator==0.33.0 python-pkcs11==0.9.5 pypdfium2==5.9.0 reportlab pypdf pikepdf
+      - name: Certificado de teste no token simulado
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/hsm/tokens" && cd "$RUNNER_TEMP/hsm"
+          printf 'directories.tokendir = %s/tokens\nobjectstore.backend = file\n' "$PWD" > softhsm2.conf
+          export SOFTHSM2_CONF="$PWD/softhsm2.conf"
+          softhsm2-util --init-token --free --label TokenTeste --pin 1234 --so-pin 5678
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout ac.key -out ac.crt -days 2 -subj "/C=BR/O=AC Teste/CN=AC Teste Avanca"
+          openssl req -newkey rsa:2048 -nodes -keyout p.key -out p.csr -subj "/C=BR/O=ICP-Brasil/CN=IVAN COSTA RODRIGUES:00000000000"
+          printf "basicConstraints=CA:FALSE\nkeyUsage=digitalSignature,nonRepudiation\n" > ext.cnf
+          openssl x509 -req -in p.csr -CA ac.crt -CAkey ac.key -CAcreateserial -out p.crt -days 2 -extfile ext.cnf
+          openssl pkcs8 -topk8 -nocrypt -in p.key -outform DER -out p.key.der
+          openssl x509 -in p.crt -outform DER -out p.der && openssl x509 -in ac.crt -outform DER -out ac.der
+          M=/usr/lib/softhsm/libsofthsm2.so
+          pkcs11-tool --module $M --login --pin 1234 --write-object p.key.der --type privkey --id 01 --label pessoa
+          pkcs11-tool --module $M --login --pin 1234 --write-object p.der --type cert --id 01 --label pessoa
+          pkcs11-tool --module $M --login --pin 1234 --write-object ac.der --type cert --id 02 --label ac
+      - name: Provas do núcleo
+        run: |
+          export SOFTHSM2_CONF="$RUNNER_TEMP/hsm/softhsm2.conf"
+          python -W ignore assinador/testes/teste_nucleo.py /usr/lib/softhsm/libsofthsm2.so 1234 "$RUNNER_TEMP/hsm/ac.der"
+      - name: Prova do CryptoTokenKit com o Security.framework simulado
+        run: python -W ignore assinador/testes/teste_ctk_simulado.py
+      - name: Prova da assinatura pedida pelo Sistema Avança (servidor de mentira e token simulado)
+        run: |
+          export SOFTHSM2_CONF="$RUNNER_TEMP/hsm/softhsm2.conf"
+          python -W ignore assinador/testes/teste_sistema.py /usr/lib/softhsm/libsofthsm2.so 1234
+
+  windows:
+    needs: provas
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # só a pasta assinador do repositório privado, com a chave de leitura guardada nos segredos deste repositório
+          repository: Rodgs/sistema-avanca
+          ref: main
+          ssh-key: ${{ secrets.CHAVE_FONTE }}
+          sparse-checkout: assinador
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bibliotecas
+        working-directory: assinador
+        run: pip install -q -r requirements.txt reportlab
+      - name: Prova com o repositório de certificados real do Windows (certificados descartáveis)
+        working-directory: assinador
+        timeout-minutes: 5
+        run: python -W ignore testes/teste_windows_store.py
+      - name: Montagem
+        working-directory: assinador
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --name "AvancaSign" --add-data "interface:interface" --icon "icones/avanca-sign.ico" `
+            --collect-submodules pyhanko --collect-data pyhanko --collect-submodules pkcs11 --collect-all webview --collect-all pypdfium2 --collect-all pypdfium2_raw --collect-all uharfbuzz --collect-data certifi assinador.py
+      - name: Conferência do pacote
+        working-directory: assinador
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist\AvancaSign.exe" -ArgumentList "--verificar","$env:RUNNER_TEMP\v.txt" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { exit 1 }
+          Get-Content "$env:RUNNER_TEMP\v.txt"
+          if (-not (Select-String -Path "$env:RUNNER_TEMP\v.txt" -Pattern "recursos OK" -Quiet)) { exit 1 }
+          if (-not (Select-String -Path "$env:RUNNER_TEMP\v.txt" -Pattern "repositorio do windows OK" -Quiet)) { exit 1 }
+          if (-not (Select-String -Path "$env:RUNNER_TEMP\v.txt" -Pattern "https OK" -Quiet)) { exit 1 }
+          $j = Start-Process -FilePath "dist\AvancaSign.exe" -ArgumentList "--autoteste","$env:RUNNER_TEMP\j.txt" -PassThru
+          if (-not $j.WaitForExit(90000)) { $j.Kill(); Write-Output "janela nao respondeu"; exit 1 }
+          Get-Content "$env:RUNNER_TEMP\j.txt"
+          if (-not (Select-String -Path "$env:RUNNER_TEMP\j.txt" -Pattern "janela OK" -Quiet)) { exit 1 }
+          Get-FileHash dist\AvancaSign.exe -Algorithm SHA256 | Format-List
+      - name: Conferência do endereço próprio do programa (avancasign://)
+        working-directory: assinador
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          # o programa liga o endereço a si mesmo, só para o usuário, e o Windows passa a abri-lo pelo endereço
+          $exe = (Resolve-Path "dist\AvancaSign.exe").Path
+          $r = Start-Process -FilePath $exe -ArgumentList "--registrar" -PassThru -Wait
+          if ($r.ExitCode -ne 0) { Write-Output "registro falhou"; exit 1 }
+          $cmd = (Get-ItemProperty "HKCU:\Software\Classes\avancasign\shell\open\command").'(default)'
+          Write-Output "comando registrado: $cmd"
+          if ($cmd -ne "`"$exe`" `"%1`"") { exit 1 }
+          $marca = Join-Path $env:USERPROFILE ".avanca-sign-prova-endereco"
+          function Provar($endereco, $esperado) {
+            Set-Content -Path $marca -Value "aguardando"
+            Start-Process $endereco
+            for ($i = 0; $i -lt 90; $i++) { Start-Sleep -Seconds 1; if ((Get-Content $marca -Raw) -match "endereco") { break } }
+            Get-Content $marca
+            if (-not (Select-String -Path $marca -Pattern $esperado -Quiet)) { exit 1 }
+          }
+          $b = "A" * 43
+          Provar "avancasign://assinar?s=https%3A%2F%2Favancasefin.com.br&b=$b" "endereco OK https://avancasefin.com.br"
+          Provar "avancasign://assinar?s=https%3A%2F%2Fexemplo.com&b=$b" "endereco RECUSADO"
+          Remove-Item $marca
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true  # com a cota de Artifacts cheia, a Release de teste abaixo ainda entrega o pacote
+        with:
+          name: AvancaSign-Windows
+          path: assinador/dist/AvancaSign.exe
+          retention-days: 5
+
+  mac:
+    needs: provas
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # só a pasta assinador do repositório privado, com a chave de leitura guardada nos segredos deste repositório
+          repository: Rodgs/sistema-avanca
+          ref: main
+          ssh-key: ${{ secrets.CHAVE_FONTE }}
+          sparse-checkout: assinador
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bibliotecas
+        working-directory: assinador
+        run: pip install -q -r requirements.txt reportlab
+      - name: Prova com o Security.framework real (chaveiro descartável)
+        working-directory: assinador
+        timeout-minutes: 5
+        run: python -W ignore testes/teste_macos_keychain.py
+      - name: Montagem
+        working-directory: assinador
+        run: |
+          # --argv-emulation entrega ao programa o endereço avancasign:// com que o macOS o abriu
+          pyinstaller --noconfirm --clean --windowed --argv-emulation --name "Avanca Sign" --add-data "interface:interface" \
+            --osx-bundle-identifier br.com.avancasefin.sign --icon "icones/avanca-sign.icns" \
+            --hidden-import Security --collect-submodules Security \
+            --collect-submodules pyhanko --collect-data pyhanko --collect-submodules pkcs11 --collect-all webview --collect-all pypdfium2 --collect-all pypdfium2_raw --collect-all uharfbuzz --collect-data certifi assinador.py
+          # nome com acento no Dock e no Finder, e o pacote assinado de novo (assinatura local, sem custo)
+          PL="dist/Avanca Sign.app/Contents/Info.plist"
+          plutil -replace CFBundleName -string "Avança Sign" "$PL"
+          plutil -replace CFBundleDisplayName -string "Avança Sign" "$PL"
+          # o endereço próprio do programa, para o botão Assinar com certificado do Sistema Avança
+          plutil -insert CFBundleURLTypes -json '[{"CFBundleURLName":"br.com.avancasefin.sign","CFBundleTypeRole":"Viewer","CFBundleURLSchemes":["avancasign"]}]' "$PL"
+          mv "dist/Avanca Sign.app" "dist/Avança Sign.app"
+          codesign --force --deep -s - "dist/Avança Sign.app"
+          codesign --verify --deep --strict "dist/Avança Sign.app"
+      - name: Conferência do pacote
+        working-directory: assinador
+        run: |
+          set -e
+          APP="dist/Avança Sign.app/Contents/MacOS/Avanca Sign"
+          "$APP" --verificar "$RUNNER_TEMP/v.txt"
+          cat "$RUNNER_TEMP/v.txt" && grep -q "recursos OK" "$RUNNER_TEMP/v.txt" && grep -q "cryptotokenkit OK" "$RUNNER_TEMP/v.txt" && grep -q "https OK" "$RUNNER_TEMP/v.txt"
+          ( "$APP" --autoteste "$RUNNER_TEMP/j.txt" & PID=$!; for i in $(seq 1 90); do kill -0 $PID 2>/dev/null || break; sleep 1; done; kill $PID 2>/dev/null || true )
+          cat "$RUNNER_TEMP/j.txt" && grep -q "janela OK" "$RUNNER_TEMP/j.txt"
+          # o macOS abre o programa pelo endereço avancasign:// e o programa recebe o endereço inteiro
+          plutil -extract CFBundleURLTypes.0.CFBundleURLSchemes.0 raw "dist/Avança Sign.app/Contents/Info.plist" | grep -qx avancasign
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$PWD/dist/Avança Sign.app"
+          MARCA="$HOME/.avanca-sign-prova-endereco"; B=$(printf 'A%.0s' $(seq 1 43))
+          provar() {
+            echo aguardando > "$MARCA"
+            open "$1"
+            for i in $(seq 1 90); do grep -q endereco "$MARCA" && break; sleep 1; done
+            cat "$MARCA"; grep -q "$2" "$MARCA"
+          }
+          provar "avancasign://assinar?s=https%3A%2F%2Favancasefin.com.br&b=$B" "endereco OK https://avancasefin.com.br"
+          sleep 3
+          provar "avancasign://assinar?s=https%3A%2F%2Fexemplo.com&b=$B" "endereco RECUSADO"
+          rm -f "$MARCA"
+          cd dist && ditto -c -k --sequesterRsrc --keepParent "Avança Sign.app" AvancaSign-Mac.zip
+          shasum -a 256 AvancaSign-Mac.zip
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true  # com a cota de Artifacts cheia, a Release de teste abaixo ainda entrega o pacote
+        with:
+          name: AvancaSign-Mac
+          path: assinador/dist/AvancaSign-Mac.zip
+          retention-days: 5

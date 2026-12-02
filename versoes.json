@@ -1,6 +1,25 @@
 {
   "versoes": [
     {
+      "tag": "v1.4.1",
+      "versao": "1.4.1",
+      "data": "2026-12-02",
+      "novidades": "Novidades da versão 1.4.1\r\n\r\n- Correção. Depois de assinar um documento pedido pelo Sistema Avança, o programa fecha sozinho. No Mac, ele ficava travado ao fechar.\r\n- O restante continua igual à versão 1.4.\r\n\r\nComo instalar\r\n\r\n- Windows. Baixe o AvancaSign.exe e abra. Na primeira vez, abra o programa uma vez pelo ícone, para o Windows reconhecer o botão do sistema.\r\n- Mac. Baixe o AvancaSign-Mac.zip, abra e arraste o Avança Sign para a pasta Aplicativos, substituindo o anterior.\r\n\r\nConferência dos arquivos (SHA-256)\r\n\r\nAvancaSign.exe\r\n3ff99d2f6b289296991b92d09140953cf83e77cf676fcfd0a2844bc61a00736c\r\n\r\nAvancaSign-Mac.zip\r\n974a5305f7e530fda6cc0da285f5495e2989342e4e939928866fa91c754a840f",
+      "arquivos": {
+        "mac": {
+          "arquivo": "AvancaSign-Mac.zip",
+          "tamanho": 36696212,
+          "sha256": "974a5305f7e530fda6cc0da285f5495e2989342e4e939928866fa91c754a840f"
+        },
+        "windows": {
+          "arquivo": "AvancaSign.exe",
+          "tamanho": 38929566,
+          "sha256": "3ff99d2f6b289296991b92d09140953cf83e77cf676fcfd0a2844bc61a00736c"
+        }
+      },
+      "guia": null
+    },
+    {
       "tag": "v1.4",
       "versao": "1.4",
       "data": "2026-12-01",

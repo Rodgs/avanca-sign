@@ -1,6 +1,25 @@
 {
   "versoes": [
     {
+      "tag": "v1.5.1",
+      "versao": "1.5.1",
+      "data": "2026-12-03",
+      "novidades": "Novidades da versão 1.5.1\r\n\r\n- Guia prático dentro do programa. O botão de ajuda, ao lado do botão do tema, abre o passo a passo de cada parte da tela. Também abre com a tecla F1 e funciona sem internet.\r\n- Correção no Mac. Nos botões de escolha, a opção marcada volta a ocupar o botão inteiro, sem cortar o texto.\r\n- Carimbo nos cantos em duas linhas, para caber melhor na página.\r\n\r\nComo instalar\r\n\r\n- Windows. Baixe o AvancaSign.exe e abra.\r\n- Mac. Baixe o AvancaSign-Mac.zip, abra e arraste o Avança Sign para a pasta Aplicativos, substituindo o anterior.\r\n\r\nConferência dos arquivos (SHA-256)\r\n\r\nAvancaSign.exe\r\nHash : 422AC05162F5C09155F209828C96E14AC2CBA2144D7184F018FADF8A4459209E\r\n\r\nAvancaSign-Mac.zip\r\nHash : 398467D81A4DF97BDEE40AA8C2763C42039125258DFEFA9D3D94B51407406EE7",
+      "arquivos": {
+        "mac": {
+          "arquivo": "AvancaSign-Mac.zip",
+          "tamanho": 36735189,
+          "sha256": "398467d81a4df97bdee40aa8c2763c42039125258dfefa9d3d94b51407406ee7"
+        },
+        "windows": {
+          "arquivo": "AvancaSign.exe",
+          "tamanho": 38938308,
+          "sha256": "422ac05162f5c09155f209828c96e14ac2cba2144d7184f018fadf8a4459209e"
+        }
+      },
+      "guia": null
+    },
+    {
       "tag": "v1.5",
       "versao": "1.5",
       "data": "2026-12-02",
@@ -167,25 +186,6 @@
           "arquivo": "AvancaSign.exe",
           "tamanho": 38586070,
           "sha256": "d410eaea56373dff5ee0baf950a03fc73e1d7d944d53ed63ed6a9352b8d55752"
-        }
-      },
-      "guia": null
-    },
-    {
-      "tag": "v1.1",
-      "versao": "1.1",
-      "data": "2026-11-01",
-      "novidades": "Assinatura com o DXToken corrigida. Aviso de erro com o código do token, para informar ao NTI.",
-      "arquivos": {
-        "mac": {
-          "arquivo": "AvancaSign-Mac.zip",
-          "tamanho": 36321205,
-          "sha256": "6b2a0ade04a03bde7ddb9decfc410b577be26cf2489e6e6970050e9b70d66400"
-        },
-        "windows": {
-          "arquivo": "AvancaSign.exe",
-          "tamanho": 38583836,
-          "sha256": "8a6c04595011d6b563a1b163b0cda1927cc1b97c90f0b902921d390395f968fe"
         }
       },
       "guia": null

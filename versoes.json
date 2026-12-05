@@ -75,44 +75,6 @@
         }
       },
       "guia": null
-    },
-    {
-      "tag": "v1.4",
-      "versao": "1.4",
-      "data": "2026-12-01",
-      "novidades": "Novidades da versão 1.4\r\n\r\n- Cara nova. A palavra Sign em escrita de assinatura, as cores do Sistema Avança e a fonte Inter.\r\n- Assinatura pedida pelo Sistema Avança. Nos documentos em que a opção estiver ligada, o botão Assinar com certificado abre o Avança Sign com o documento carregado e devolve o arquivo assinado, sem baixar nem enviar nada à mão.\r\n- O PIN, a senha e a chave do certificado continuam só no seu computador.\r\n- Funciona com certificado ICP-Brasil A1, A3 em token e em nuvem.\r\n- A assinatura de arquivos soltos, em lote, continua igual.\r\n\r\nComo instalar\r\n\r\n- Windows. Baixe o AvancaSign.exe e abra. Na primeira vez, abra o programa uma vez pelo ícone, para o Windows reconhecer o botão do sistema.\r\n- Mac. Baixe o AvancaSign-Mac.zip, abra e arraste o Avança Sign para a pasta Aplicativos.\r\n\r\nConferência dos arquivos (SHA-256)\r\n\r\nAvancaSign.exe\r\n93ac6989e9928bd59bf970ec9fb2bb48da90bce9b1f6301670e311b18aa05d1a\r\n\r\nAvancaSign-Mac.zip\r\n07fcf89ef3eaccc27a28e54358e6ac56230a327c3b753d5ee51814d46426fc07",
-      "arquivos": {
-        "mac": {
-          "arquivo": "AvancaSign-Mac.zip",
-          "tamanho": 36569953,
-          "sha256": "07fcf89ef3eaccc27a28e54358e6ac56230a327c3b753d5ee51814d46426fc07"
-        },
-        "windows": {
-          "arquivo": "AvancaSign.exe",
-          "tamanho": 38780709,
-          "sha256": "93ac6989e9928bd59bf970ec9fb2bb48da90bce9b1f6301670e311b18aa05d1a"
-        }
-      },
-      "guia": null
-    },
-    {
-      "tag": "v1.3.1",
-      "versao": "1.3.1",
-      "data": "2026-11-28",
-      "novidades": "Aceita o certificado A1 instalado no computador, no Windows e no Mac. Documentos com assinatura anterior fora do padrão passam a ser assinados, e um arquivo com problema não interrompe mais o lote.",
-      "arquivos": {
-        "mac": {
-          "arquivo": "AvancaSign-Mac.zip",
-          "tamanho": 36366632,
-          "sha256": "1250c6638f4e99af17d8ab40695e5b3d30ddd14cbce8696138cf02ccbd50f77e"
-        },
-        "windows": {
-          "arquivo": "AvancaSign.exe",
-          "tamanho": 38620019,
-          "sha256": "dced55291ae8f38cdcda21d9315e7cbb890d4dcae779156eab918042157b8f4c"
-        }
-      },
-      "guia": null
     }
   ]
 }

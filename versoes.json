@@ -18,44 +18,6 @@
         }
       },
       "guia": null
-    },
-    {
-      "tag": "v1.5.1",
-      "versao": "1.5.1",
-      "data": "2026-12-03",
-      "novidades": "Novidades da versão 1.5.1\r\n\r\n- Guia prático dentro do programa. O botão de ajuda, ao lado do botão do tema, abre o passo a passo de cada parte da tela. Também abre com a tecla F1 e funciona sem internet.\r\n- Correção no Mac. Nos botões de escolha, a opção marcada volta a ocupar o botão inteiro, sem cortar o texto.\r\n- Carimbo nos cantos em duas linhas, para caber melhor na página.\r\n\r\nComo instalar\r\n\r\n- Windows. Baixe o AvancaSign.exe e abra.\r\n- Mac. Baixe o AvancaSign-Mac.zip, abra e arraste o Avança Sign para a pasta Aplicativos, substituindo o anterior.\r\n\r\nConferência dos arquivos (SHA-256)\r\n\r\nAvancaSign.exe\r\nHash : 422AC05162F5C09155F209828C96E14AC2CBA2144D7184F018FADF8A4459209E\r\n\r\nAvancaSign-Mac.zip\r\nHash : 398467D81A4DF97BDEE40AA8C2763C42039125258DFEFA9D3D94B51407406EE7",
-      "arquivos": {
-        "mac": {
-          "arquivo": "AvancaSign-Mac.zip",
-          "tamanho": 36735189,
-          "sha256": "398467d81a4df97bdee40aa8c2763c42039125258dfefa9d3d94b51407406ee7"
-        },
-        "windows": {
-          "arquivo": "AvancaSign.exe",
-          "tamanho": 38938308,
-          "sha256": "422ac05162f5c09155f209828c96e14ac2cba2144d7184f018fadf8a4459209e"
-        }
-      },
-      "guia": null
-    },
-    {
-      "tag": "v1.5",
-      "versao": "1.5",
-      "data": "2026-12-02",
-      "novidades": "Novidades da versão 1.5\r\n\r\n- Arrastar e soltar. Arraste PDFs ou uma pasta inteira para a janela e os documentos entram na lista. A área do passo 1 fica azul enquanto o arquivo passa por cima.\r\n- Tema escuro. O botão da lua e do sol, no canto superior direito, troca entre o claro e o escuro, e o programa guarda a escolha para a próxima vez.\r\n- Mais contraste. As caixas e os botões de escolha ficam brancos sobre o fundo cinza claro, com borda mais firme, para não se perderem na tela.\r\n- Tela no padrão visual do Sistema Avança, com escolhas em botões encostados e o certificado escolhido em verde.\r\n- Correção. O botão Indicar o driver do certificado volta a abrir a janela para escolher o driver.\r\n- Ícone novo.\r\n\r\nComo instalar\r\n\r\n- Windows. Baixe o AvancaSign.exe e abra. Na primeira vez, abra o programa uma vez pelo ícone, para o Windows reconhecer o botão do sistema.\r\n- Mac. Baixe o AvancaSign-Mac.zip, abra e arraste o Avança Sign para a pasta Aplicativos, substituindo o anterior.\r\n\r\nConferência dos arquivos (SHA-256)\r\n\r\nAvancaSign.exe\r\nHash : ABD66D4C9AA36629100A79E085479D60FE5E3E81E27B16003ADA3C8ED32EBAD8\r\n\r\nAvancaSign-Mac.zip\r\nHash : 616687D118991CC50DC67A09848720AD617E13082B5011306AFDAB5929160B76",
-      "arquivos": {
-        "mac": {
-          "arquivo": "AvancaSign-Mac.zip",
-          "tamanho": 36730283,
-          "sha256": "616687d118991cc50dc67a09848720ad617e13082b5011306afdab5929160b76"
-        },
-        "windows": {
-          "arquivo": "AvancaSign.exe",
-          "tamanho": 38936077,
-          "sha256": "abd66d4c9aa36629100a79e085479d60fe5e3e81e27b16003ada3c8ed32ebad8"
-        }
-      },
-      "guia": null
     }
   ]
 }

@@ -113,63 +113,6 @@
         }
       },
       "guia": null
-    },
-    {
-      "tag": "v1.3",
-      "versao": "1.3",
-      "data": "2026-11-18",
-      "novidades": "Aceita o certificado A1 instalado no computador, no Windows e no Mac, além do token, do cartão e da nuvem. A assinatura é feita pelo próprio sistema, sem exportar a chave.",
-      "arquivos": {
-        "mac": {
-          "arquivo": "AvancaSign-Mac.zip",
-          "tamanho": 36346791,
-          "sha256": "123267a5b838d179406069e6b93aff2d5c2379f268305b6bae391f824ce8fb1a"
-        },
-        "windows": {
-          "arquivo": "AvancaSign.exe",
-          "tamanho": 38607538,
-          "sha256": "ab886d263577d3532837765e7c9a86c8eae2735d5940092c7a6d7edad3c29da5"
-        }
-      },
-      "guia": null
-    },
-    {
-      "tag": "v1.2.3",
-      "versao": "1.2.3",
-      "data": "2026-11-17",
-      "novidades": "Com Direita ou Esquerda marcadas, a imagem fica no lado escolhido, dentro da área em branco, também em documentos com quadro na largura toda, como as notas de liquidação do GIIG.",
-      "arquivos": {
-        "mac": {
-          "arquivo": "AvancaSign-Mac.zip",
-          "tamanho": 36336806,
-          "sha256": "59e3ce1c1d1ebb61f484b6dbc80b93b0774eeea1fbcf29074bff832a70dc49eb"
-        },
-        "windows": {
-          "arquivo": "AvancaSign.exe",
-          "tamanho": 38599665,
-          "sha256": "7f4b2c4f34e049ff78e953f05bb58cad1e14d9344cc465617ead9b8bb3238737"
-        }
-      },
-      "guia": null
-    },
-    {
-      "tag": "v1.1",
-      "versao": "1.1",
-      "data": "2026-11-01",
-      "novidades": "Assinatura com o DXToken corrigida. Aviso de erro com o código do token, para informar ao NTI.",
-      "arquivos": {
-        "mac": {
-          "arquivo": "AvancaSign-Mac.zip",
-          "tamanho": 36321205,
-          "sha256": "6b2a0ade04a03bde7ddb9decfc410b577be26cf2489e6e6970050e9b70d66400"
-        },
-        "windows": {
-          "arquivo": "AvancaSign.exe",
-          "tamanho": 38583836,
-          "sha256": "8a6c04595011d6b563a1b163b0cda1927cc1b97c90f0b902921d390395f968fe"
-        }
-      },
-      "guia": null
     }
   ]
 }

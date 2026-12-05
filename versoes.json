@@ -153,39 +153,39 @@
       "guia": null
     },
     {
-      "tag": "v1.2.2",
-      "versao": "1.2.2",
-      "data": "2026-11-16",
-      "novidades": "Imagem e carimbo só no espaço em branco, sem cobrir dados, também nos relatórios do GIIG. Sem espaço acima do nome, a imagem fica logo abaixo do nome e do cargo. Escolha de Centro, Direita ou Esquerda, e a prévia diz onde a imagem ficou.",
+      "tag": "v1.1.1",
+      "versao": "1.1.1",
+      "data": "2026-11-03",
+      "novidades": "PDFs gerados pelo GDOC passam a ser assinados.",
       "arquivos": {
         "mac": {
           "arquivo": "AvancaSign-Mac.zip",
-          "tamanho": 36336373,
-          "sha256": "c9a2663411c2691da678bb5c9a52f5b66c7375ad9f4836c09c0c3662391ee440"
+          "tamanho": 36322922,
+          "sha256": "a102c62ab8ad9a64c3485f871b086c5c144e61e3f5e50145c81d52726150de4e"
         },
         "windows": {
           "arquivo": "AvancaSign.exe",
-          "tamanho": 38597961,
-          "sha256": "bda37ec3b03d9debcbbf7a177d001ae1732c2c0dca9c3a6012c4effd84fd8fab"
+          "tamanho": 38586070,
+          "sha256": "d410eaea56373dff5ee0baf950a03fc73e1d7d944d53ed63ed6a9352b8d55752"
         }
       },
       "guia": null
     },
     {
-      "tag": "v1.2",
-      "versao": "1.2",
-      "data": "2026-11-14",
-      "novidades": "Imagem própria da assinatura, escolhida ou desenhada, colocada acima do nome do signatário ou num espaço em branco do documento.",
+      "tag": "v1.1",
+      "versao": "1.1",
+      "data": "2026-11-01",
+      "novidades": "Assinatura com o DXToken corrigida. Aviso de erro com o código do token, para informar ao NTI.",
       "arquivos": {
         "mac": {
           "arquivo": "AvancaSign-Mac.zip",
-          "tamanho": 36334283,
-          "sha256": "55919773e8b1abc14d122cb040f7293013081ab2459ca9756fe49e5fd2cefa87"
+          "tamanho": 36321205,
+          "sha256": "6b2a0ade04a03bde7ddb9decfc410b577be26cf2489e6e6970050e9b70d66400"
         },
         "windows": {
           "arquivo": "AvancaSign.exe",
-          "tamanho": 38597707,
-          "sha256": "37a0b8c9354480d922ae300c2b25d79e9284936ad1aa68310d513dd9cade75ca"
+          "tamanho": 38583836,
+          "sha256": "8a6c04595011d6b563a1b163b0cda1927cc1b97c90f0b902921d390395f968fe"
         }
       },
       "guia": null

@@ -1,6 +1,25 @@
 {
   "versoes": [
     {
+      "tag": "v1.5.3",
+      "versao": "1.5.3",
+      "data": "2026-12-16",
+      "novidades": "Nova opção Margem lateral no Carimbo. A assinatura sai numa linha em pé, de baixo para cima, na margem direita, como no PJe. Na primeira assinatura a linha vai para todas as páginas. Em PDF que já tem assinatura, a linha nova entra só na página da assinatura, acima ou ao lado da anterior, para não invalidar a que já existe.",
+      "arquivos": {
+        "mac": {
+          "arquivo": "AvancaSign-Mac.zip",
+          "tamanho": 36746716,
+          "sha256": "6ccd191d5ab70ba57713cd0abd5f6bd11f680e8e5f53dc31547b08ea9f6fc82e"
+        },
+        "windows": {
+          "arquivo": "AvancaSign.exe",
+          "tamanho": 38949563,
+          "sha256": "7df529a35517ed39744ef42beacc9f948f740e0c422f36c8567a0ac9ba402c57"
+        }
+      },
+      "guia": null
+    },
+    {
       "tag": "v1.5.2",
       "versao": "1.5.2",
       "data": "2026-12-04",
